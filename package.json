@@ -1,0 +1,14 @@
+{
+  "name": "mvc-personas-mariadb",
+  "version": "1.0.0",
+  "description": "Proyecto MVC con HTML, JS y MariaDB",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0"
+  }
+}
