@@ -133,6 +133,19 @@
       font-size: 0.92rem;
     }
 
+    thead th {
+      background-color: var(--table-head);
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
     tbody td {
       padding: 13px 16px;
       border-bottom: 1px solid var(--border);
@@ -152,6 +165,7 @@
   <div class="container">
     <header class="header">
       <h2>Registro de Personas</h2>
+      <p>Gestión conectada a MariaDB</p>
     </header>
 
     <section class="card">
@@ -209,6 +223,20 @@
 
     <section class="card table-wrapper">
       <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Nombre</th>
+            <th>Edad</th>
+            <th>Ciudad</th>
+            <th>Teléfono</th>
+            <th>Sexo</th>
+            <th>Email</th>
+            <th>Fecha Nac.</th>
+            <th>Salario</th>
+            <th>Profesión</th>
+          </tr>
+        </thead>
         <tbody id="tablaPersonas"></tbody>
       </table>
     </section>
