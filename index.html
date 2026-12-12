@@ -15,6 +15,9 @@
       --border: #e2e8f0;
       --table-head: #f8fafc;
       --row-hover: #f1f5f9;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
     }
 
     * {
@@ -59,6 +62,14 @@
       padding: 24px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
       margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
     }
 
     .form-grid {
@@ -122,6 +133,33 @@
       transform: scale(0.98);
     }
 
+    .alert-guardado {
+      display: none;
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .alert-guardado.visible {
+      display: block;
+    }
+
+    .alert-guardado strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .datos-guardados {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 0.92rem;
+    }
+
     .table-wrapper {
       padding: 0;
       overflow-x: auto;
@@ -168,6 +206,13 @@
       <p>Gestión conectada a MariaDB</p>
     </header>
 
+    <!-- Aviso con los datos de la persona recién guardada -->
+    <div id="avisoGuardado" class="alert-guardado" role="status" aria-live="polite">
+      <strong>Persona guardada correctamente</strong>
+      <div id="detalleGuardado" class="datos-guardados"></div>
+    </div>
+
+    <!-- Formulario arriba -->
     <section class="card">
       <form id="formPersona" class="form-grid">
         <div class="form-group">
@@ -221,7 +266,9 @@
       </form>
     </section>
 
+    <!-- Tabla abajo -->
     <section class="card table-wrapper">
+      <h3 class="section-title">Personas Registradas</h3>
       <table>
         <thead>
           <tr>
